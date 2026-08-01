@@ -16,39 +16,42 @@ A production-ready, lightweight FastAPI backend that implements an autonomous do
 
 ## 📁 Project Structure
 
+```text
 app/
 ├── __init__.py
-├── main.py                  # FastAPI setup, logging config, and health checks
-├── routes.py                # API router containing the POST /agent orchestrator
-├── models.py                # Unified Pydantic schemas (Request, Response, Task, Review)
-├── prompts.py               # Standardized LLM prompts (planner, executor, reviewer, repair)
+├── main.py              # FastAPI setup, logging config, and health checks
+├── routes.py            # API router containing POST /agent endpoint
+├── models.py            # Unified Pydantic schemas (Request, Response, Task, Review)
+├── prompts.py           # Standardized LLM prompts
+
 ├── core/
 │   ├── __init__.py
-│   ├── assumptions.py       # Assumption Engine (expands incomplete requests)
-│   ├── planner.py           # Dynamic Planner (creates section-wise execution plan)
-│   ├── executor.py          # Sequential Executor (generates & repairs document sections)
-│   └── reviewer.py          # Self-Reflection Quality Reviewer
-└── services/
-    ├── __init__.py
-    ├── llm_service.py       # Groq & Gemini API integration
-    └── doc_service.py       # Converts markdown into professionally formatted DOCX
+│   ├── assumptions.py   # Assumption Engine
+│   ├── planner.py       # Dynamic Planner
+│   ├── executor.py      # Sequential Executor
+│   └── reviewer.py      # Self-Reflection Quality Reviewer
 
-outputs/                     # Generated Microsoft Word documents
+├── services/
+│   ├── __init__.py
+│   ├── llm_service.py   # Groq & Gemini integration
+│   └── doc_service.py   # DOCX generation service
 
-assets/                      # README images & screenshots
+outputs/
+└── Generated Microsoft Word documents
+
+assets/
 ├── project-structure.png
 ├── api-running.png
 ├── generated-docx.png
 └── review-workflow.png
 
-requirements.txt             # Project dependencies
-test_api.py                  # Diagnostic API testing script
-README.md                    # Project documentation
-.env.example                 # Environment variable template
-.gitignore                   # Git ignore rules
-LICENSE                      # MIT License
-
----
+requirements.txt
+test_api.py
+README.md
+.env.example
+.gitignore
+LICENSE
+```
 
 ## 🏛️ Architecture Diagram
 
